@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="indexstyle.css">
+    <title>Form</title>
+
+    <form>
+        <h1 class="line"> Formulario de Descuento </h1>
+        <label type="text">Digite su Sueldo:</label>
+        <input type="text" id="Sueldo" placeholder="Sueldo"><br><br>
+        
+
+        <input type="button" class="button" value="Calcular Sueldo" onclick="calcularSueldo()" placeholder="Sueldo"><br><br>
+
+        <label type="text">Sueldo:</label><span id="rSueldo"></span><br>
+        <label type="text">Descuento:</label><span id="rDescuento"></span><br>
+        <label type="text">Neto:</label><span id="rNeto"></span><br>
+        
+
+        <script>
+            function calcularSueldo() {
+                const sueldo = parseFloat(document.getElementById("Sueldo").value);
+
+                let descuento = 0;
+
+                if (sueldo <= 1000) {
+                     descuento = sueldo * 0.10;
+                } else if (sueldo <= 2000) {
+                     descuento = (1000 * 0.10) + (sueldo - 1000) * 0.25;
+                } else {
+                     descuento = (1000 * 0.10) + (1000 * 0.05) + (sueldo - 2000) * 0.03;
+                }
+
+                const neto = sueldo - descuento;
+
+                document.getElementById("rSueldo").textContent = " " + sueldo.toFixed(2);
+                document.getElementById("rDescuento").textContent = " " + descuento.toFixed(2);
+                document.getElementById("rNeto").textContent = " " + neto.toFixed(2);
+            }
+        </script>
+
+
+
+    </form>
+
+</head>
+<body>
+    
+</body>
+</html>
